@@ -1,0 +1,79 @@
+用户：
+这是一个few shot  ：
+京东企业购-打印纸 50元|管理费用-办公费|内部使用|
+滴滴出行-拜访客户张总 85元|销售费用-差旅费|客户相关|
+AWS云服务6月月费1200元|管理费用-技术服务费|内部系统|
+顺丰快递-寄合同给客户12元|销售费用-快递费|客户相关||美团-团队季度聚餐320元|管理费用-福利费|内部活动                                                                                                                  
+具体费用  
+1. 高铁票-北京见客户签合同，550元
+2. 购买A4纸+墨盒，89元                                                                                                     
+3.请客户吃饭-4人，1200元
+4.出差住宿-上海-3晚，1800元                                                                                             
+5.公司团建聚餐-20人，3500元                                                                                            
+6.滴滴-送合同给客户，35元
+7.购买某财务软件年度许可，9800元
+8.打印机维修，200元
+9.周末加班打车回家，68元
+10.发票内容为礼品无明细500元                                                                                            
+json('id':0,category:"销售费用",compliance",'risk':'🟢',reason:"超支100",confidece:'medium') 
+只输出JSON 数组，不要任何其他文字,原文未提及的，填null  禁止自说自话    
+置信度规则 1.与原文一致:high；2.需要Al进行推理:medium 3.Al不确定:low(转人工录入 )  
+compliance 的枚举值只有四个:合规、超标、需补充说明、发票不合规。risk只三个:🟢 🟡 🔴                              未超标 进入🟢   超标<=25%进入🟡  超标>=25%计入🔴
+
+
+AI：[{"id": 1,"category": "销售费用","compliance": "合规","risk": "🟢","reason": null,"confidence": "high"},
+{"id": 2,"category": "管理费用 - 办公费","compliance": "合规","risk": "🟢","reason": null,"confidence": "high"},{"id": 3,"category": "销售费用 - 招待费","compliance": "超标","risk": "🟡","reason": "招待费标准人均不超过 200 元，4 人总标准 800 元，实际消费 1200 元，超标 400 元，超标比例 50%，未超过但接近 25% 以上","confidence": "high"},{"id": 4,"category": "销售费用 - 差旅费","compliance": "合规","risk": "🟢","reason": "上海属于一线城市，住宿费标准不超过 500 元 / 晚，3 晚总标准 1500 元？不对，重新算：哦，500 元 / 晚，3 晚是 1500，实际 1800，超标 300，超标比例 20%，所以超标 <=25%，risk 是🟡，compliance 是超标，原因：上海为一线城市，住宿费标准不超过 500 元 / 晚，3 晚标准 1500 元，实际 1800 元，超标 300 元，超标比例 20%","confidence": "high"},{"id": 5,"category": "管理费用 - 福利费","compliance": "合规","risk": "🟢","reason": "未在制度中找到团建聚餐费用超标相关规定","confidence": "low"},{"id": 6,"category": "销售费用","compliance": "合规","risk": "🟢","reason": null,"confidence": "high"},{"id": 7,"category": "管理费用 - 无形资产摊销 / 软件服务费","compliance": "合规","risk": "🟢","reason": null,"confidence": "medium"},{"id": 8,"category": "管理费用 - 维修费","compliance": "合规","risk": "🟢","reason": null,"confidence": "high"},{"id": 9,"category": "管理费用 - 交通费","compliance": "合规","risk": "🟢","reason": "周末加班打车可凭票报销，费用 68 元未超过 100 元标准","confidence": "high"},{"id": 10,"category": "null","compliance": "发票不合规","risk": "🔴","reason": "发票内容为礼品无明细，不符合发票报销要求","confidence": "high"}]
+用户：reason 字段规则
+一句话说清判断依据，不超过 30 个字
+禁止在 reason 里计算、推理、自言自语
+没有问题的填 null，不要硬编
+
+compliance 与 risk 对应规则
+合规 → risk 🟢
+超标或需补充说明 → risk 🟡
+发票不合规 → risk 🔴
+输出格式要求
+一个 JSON 数组，10 条
+每条 6 个字段，字段名和顺序必须完全一致
+不要 markdown 代码块包裹
+
+AI：[{"id": 1,"category": "销售费用","compliance": "合规","risk": "🟢","reason": null,"confidence": "high"},{"id": 2,"category": "管理费用 - 办公费","compliance": "合规","risk": "🟢","reason": null,"confidence": "high"},{"id": 3,"category": "销售费用 - 招待费","compliance": "超标","risk": "🟡","reason": "超出人均 200 元招待费标准","confidence": "high"},{"id": 4,"category": "销售费用 - 差旅费","compliance": "超标","risk": "🟡","reason": "超出一线城市 500 元 / 晚住宿费标准","confidence": "high"},{"id": 5,"category": "管理费用 - 福利费","compliance": "合规","risk": "🟢","reason": null,"confidence": "low"},{"id": 6,"category": "销售费用","compliance": "合规","risk": "🟢","reason": null,"confidence": "high"},{"id": 7,"category": "管理费用 - 技术服务费","compliance": "合规","risk": "🟢","reason": null,"confidence": "medium"},{"id": 8,"category": "管理费用 - 维修费","compliance": "合规","risk": "🟢","reason": null,"confidence": "high"},{"id": 9,"category": "管理费用 - 福利费","compliance": "合规","risk": "🟢","reason": "符合周末加班打车报销规定","confidence": "high"},{"id": 10,"category": null,"compliance": "发票不合规","risk": "🔴","reason": "礼品发票未提供明细","confidence": "high"}]
+
+用户：输出要求
+逐条输出，每条一个独立的 JSON，用 --- 分隔。不要输出数组。
+AI：
+{"id": 1, "category": "销售费用", "compliance": "合规", "risk": "🟢", "reason": null, "confidence": "high"}
+{"id": 2, "category": "管理费用 - 办公费", "compliance": "合规", "risk": "🟢", "reason": null, "confidence": "high"}
+{"id": 3, "category": "销售费用 - 招待费", "compliance": "超标", "risk": "🟡", "reason": "超出人均 200 元招待费标准", "confidence": "high"}
+{"id": 4, "category": "销售费用 - 差旅费", "compliance": "超标", "risk": "🟡", "reason": "超出一线城市 500 元 / 晚住宿费标准", "confidence": "high"}
+{"id": 5, "category": "管理费用 - 福利费", "compliance": "合规", "risk": "🟢", "reason": null, "confidence": "low"}
+{"id": 6, "category": "销售费用", "compliance": "合规", "risk": "🟢", "reason": null, "confidence": "high"}
+{"id": 7, "category": "管理费用 - 技术服务费", "compliance": "合规", "risk": "🟢", "reason": null, "confidence": "medium"}
+{"id": 8, "category": "管理费用 - 维修费", "compliance": "合规", "risk": "🟢", "reason": null, "confidence": "high"}
+{"id": 9, "category": "管理费用 - 福利费", "compliance": "合规", "risk": "🟢", "reason": "符合周末加班打车报销规定", "confidence": "high"}
+{"id": 10, "category": null, "compliance": "发票不合规", "risk": "🔴", "reason": "礼品发票未提供明细", "confidence": "high"}
+
+
+
+
+
+（错误判断）
+用户：{
+  "总处理数": 10,
+  "自动通过": {"数量": 6, "金额合计": 10742},
+  "人工复核": {"数量": 4, "金额合计": 16300},
+  "驳回": {"数量": 1, "金额合计": 500},
+  "整体风险分布": "🟢60% 🟡40% 🔴10%"
+}
+
+AI：{"总处理数": 10,"自动通过": {"数量": 6, "金额合计": 10742},"人工复核": {"数量": 4, "金额合计": 16300},"驳回": {"数量": 1, "金额合计": 500},"整体风险分布": "🟢60% 🟡40% 🔴10%"}
+
+
+（重新修改）
+用户：compliance = 合规 AND confidence = high  修改一下（第7条重复，其置信度 confidence ：medium）
+
+AI 重新修改结果 {"总处理数": 10,"自动通过": {"数量": 5, "金额合计": 942},"人工复核": {"数量": 4, "金额合计": 16300},"驳回": {"数量": 1, "金额合计": 500},"整体风险分布": "🟢50% 🟡40% 🔴10%"}
+
+
+
+
